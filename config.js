@@ -89,7 +89,7 @@ window.PERFILADOR_CONFIG = {
     // Tus 5 canales oficiales
     social: {
       youtube: "https://www.youtube.com/@ELPERFILADORJULIANMATEUS",
-      tiktok: "https://www.tiktok.com/@el.perfilador.jul",
+      tiktok: "https://www.tiktok.com/@elperfiladorjulianmateus",
       instagram: "https://www.instagram.com/elperfilador_julianmateus/",
       facebook: "https://www.facebook.com/elperfiladorjulianmateus",
       linkedin: "https://www.linkedin.com/in/julianmateuscifuentes/"
