@@ -57,7 +57,7 @@ window.PERFILADOR_CONFIG = {
     shortLink: "https://wa.me/message/56CG2C2OK2JDC1",
     number: "573150052810",
     msgSchedule: "Hola Julián, vi la página de El Perfilador y tengo dudas antes de agendar mi sesión estratégica.",
-    msgBuyBook: "Hola Julián, quiero pedir un ejemplar firmado y dedicado del libro 'El Perfilador' ($125.000 con envío y sesión de 1 hora incluidos).",
+    msgBuyBook: "Hola Julián, quiero pedir un ejemplar firmado y dedicado del libro 'El Perfilador' ($125.000 con envío y sesión de 30 minutos incluidos).",
     msgCommunity: "Hola Julián, quiero información para ingresar a la comunidad privada de El Perfilador.",
     msgGeneral: "Hola equipo de El Perfilador, quiero resolver una duda."
   },
