@@ -24,7 +24,7 @@ window.PERFILADOR_CONFIG = {
   // Video principal centrado (pega URL de PandaVideo, Vimeo, YouTube o archivo MP4 local)
   video: {
     embedUrl: "",
-    localMp4: ""
+    localMp4: "assets/media/presentacion.mp4"
   },
 
   // Agendamiento en Google Calendar (Appointment Schedule)

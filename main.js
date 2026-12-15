@@ -45,6 +45,10 @@ window.PERFILADOR_READY = true;
       vslFrame.innerHTML = `<iframe src="${cfg.video.embedUrl}" title="Video oficial El Perfilador" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     } else if (cfg.video.localMp4 && cfg.video.localMp4.trim() !== "") {
       vslFrame.innerHTML = `<video src="${cfg.video.localMp4}" controls playsinline preload="metadata"></video>`;
+      const vid = vslFrame.querySelector("video");
+      vid.addEventListener("loadedmetadata", () => {
+        if (vid.videoHeight > vid.videoWidth) vslFrame.classList.add("is-vertical");
+      });
     } else if (vslPlaceholder) {
       vslPlaceholder.addEventListener("click", () => {
         const target = document.getElementById("agendar");

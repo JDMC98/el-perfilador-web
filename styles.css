@@ -507,6 +507,14 @@ h3 {
   height: 100%;
   border: 0;
   display: block;
+  object-fit: contain;
+}
+
+/* Video vertical (9:16): se muestra como en el celular, centrado */
+.vsl-frame.is-vertical {
+  aspect-ratio: 9 / 16;
+  max-width: 380px;
+  margin: 0 auto;
 }
 
 .vsl-placeholder {
