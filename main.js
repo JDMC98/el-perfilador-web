@@ -21,6 +21,50 @@ window.PERFILADOR_READY = true;
     return `https://wa.me/${cleanNumber}`;
   }
 
+  // 0. Google Analytics 4 (solo si hay código G- en config.js y no es una prueba local)
+  //    Además de las visitas, registra los clics que importan para vender.
+  const ga4Id = String((cfg.analytics && cfg.analytics.ga4Id) || "").trim();
+  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+  // Acepta el formato clásico "G-..." y el nuevo de etiqueta de Google "GTM-..." / "GT-..."
+  if (/^(G|GT|GTM)-[A-Z0-9]+$/.test(ga4Id) && !isLocal) {
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${ga4Id}`;
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    if (ga4Id.indexOf("G-") === 0) window.gtag("config", ga4Id);
+  }
+
+  // Qué tipo de clic es (se calcula al momento del clic, con el enlace ya armado)
+  function classifyClick(link) {
+    const href = link.href || "";
+    const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
+    if (link.id === "btnBuyDirect" || link.hasAttribute("data-buy-direct") || link.id === "whatsappFloat" && page === "libro") {
+      return { name: "pedir_libro_directo", detail: "whatsapp" };
+    }
+    if (/wa\.me|whatsapp\.com/i.test(href)) return { name: "clic_whatsapp", detail: page };
+    if (/calendar\.app\.google|calendar\.google\.com/i.test(href)) return { name: "agendar_sesion", detail: page };
+    if (/planetadelibros/i.test(href)) return { name: "comprar_libro_libreria", detail: "planeta" };
+    const store = Object.entries((cfg.links && cfg.links.bookstores) || {}).find(([, url]) => url && href.indexOf(url) === 0);
+    if (store) return { name: "comprar_libro_libreria", detail: store[0] };
+    if (/youtube\.com|tiktok\.com|instagram\.com|facebook\.com|linkedin\.com/i.test(href)) {
+      return { name: "clic_red_social", detail: new URL(href).hostname.replace("www.", "") };
+    }
+    if (/skool\.com/i.test(href)) return { name: "clic_comunidad", detail: page };
+    return null;
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest && event.target.closest("a[href]");
+    if (!link || typeof window.gtag !== "function") return;
+    const info = classifyClick(link);
+    if (info) {
+      window.gtag("event", info.name, { detalle: info.detail, pagina: location.pathname, link_url: link.href.split("?")[0] });
+    }
+  }, true);
+
   // 1. Año actual y eslogan desde config.js
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

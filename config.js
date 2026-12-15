@@ -21,6 +21,12 @@ window.PERFILADOR_CONFIG = {
     isbn: "9786287911079"
   },
 
+  // Google Analytics 4: código de la etiqueta de Google ("GTM-..." o "G-...").
+  // Vacío = no se mide nada. En localhost nunca se activa (para no ensuciar los datos).
+  analytics: {
+    ga4Id: "G-QZZV4DJ2G5"
+  },
+
   // Video principal centrado (pega URL de PandaVideo, Vimeo, YouTube o archivo MP4 local)
   video: {
     embedUrl: "",
