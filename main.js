@@ -593,4 +593,92 @@ window.PERFILADOR_READY = true;
   } else {
     reveals.forEach((el) => el.classList.add("visible"));
   }
+
+  // 12. Carrusel de retratos: avanza solo, se puede deslizar con el dedo o el mouse
+  //     y SIEMPRE retoma el movimiento cuando la persona lo suelta.
+  const marqueeWrap = document.querySelector(".portrait-marquee-wrap");
+  const marqueeTrack = marqueeWrap && marqueeWrap.querySelector(".portrait-marquee-track");
+  if (marqueeWrap && marqueeTrack) {
+    marqueeWrap.classList.add("js-marquee");
+    const SECONDS_PER_LOOP = 36;
+    const RESUME_MS = 1200;
+    let pos = 0, last = 0, holding = false, hovering = false, resumeAt = 0;
+    const half = () => marqueeTrack.scrollWidth / 2;
+    const wrapPos = () => {
+      const h = half();
+      if (h <= 0) return;
+      if (pos >= h) pos -= h;
+      if (pos < 0) pos += h;
+    };
+    const pauseBriefly = () => { resumeAt = performance.now() + RESUME_MS; };
+
+    marqueeWrap.addEventListener("pointerdown", () => { holding = true; });
+    window.addEventListener("pointerup", () => { if (holding) { holding = false; pauseBriefly(); } });
+    window.addEventListener("pointercancel", () => { if (holding) { holding = false; pauseBriefly(); } });
+    marqueeWrap.addEventListener("touchstart", () => { holding = true; }, { passive: true });
+    marqueeWrap.addEventListener("touchend", () => { holding = false; pauseBriefly(); }, { passive: true });
+    // Solo el mouse de PC pausa al pasar por encima; en celular un toque no lo deja quieto.
+    marqueeWrap.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovering = true; });
+    marqueeWrap.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovering = false; pauseBriefly(); } });
+    marqueeWrap.addEventListener("scroll", () => {
+      // Si la posición no es la que puso el carrusel, la movió la persona:
+      // seguimos desde donde lo dejó.
+      if (Math.abs(marqueeWrap.scrollLeft - pos) <= 2) return;
+      pos = marqueeWrap.scrollLeft;
+      pauseBriefly();
+      const h = half();
+      if (h > 0 && (pos >= h || pos <= 0)) { wrapPos(); marqueeWrap.scrollLeft = pos; }
+    }, { passive: true });
+
+    const step = (t) => {
+      const dt = last ? Math.min(t - last, 100) : 0;
+      last = t;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced && !holding && !hovering && t >= resumeAt && !document.hidden) {
+        pos += (half() / (SECONDS_PER_LOOP * 1000)) * dt;
+        wrapPos();
+        marqueeWrap.scrollLeft = pos;
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // 13. Ramas de especialidad: se ve lo esencial y el detalle se abre con un toque
+  const specialtyCards = document.querySelectorAll(".specialty-card");
+  specialtyCards.forEach((card, i) => {
+    const title = card.querySelector("h3");
+    if (!title) return;
+    const body = document.createElement("div");
+    body.className = "specialty-body";
+    body.id = `ramaDetalle${i + 1}`;
+    const inner = document.createElement("div");
+    inner.className = "specialty-body-inner";
+    body.appendChild(inner);
+    while (title.nextElementSibling) inner.appendChild(title.nextElementSibling);
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "specialty-toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", body.id);
+    toggle.innerHTML = '<span class="specialty-toggle-text">Ver de qué se trata</span><span class="specialty-toggle-icon" aria-hidden="true">+</span>';
+    title.after(toggle, body);
+    card.classList.add("is-collapsible");
+  });
+  const setOpen = (card, open) => {
+    card.classList.toggle("is-open", open);
+    const btn = card.querySelector(".specialty-toggle");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.querySelector(".specialty-toggle-text").textContent = open ? "Ocultar" : "Ver de qué se trata";
+  };
+  specialtyCards.forEach((card) => {
+    if (!card.classList.contains("is-collapsible")) return;
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return; // los enlaces "Ver sus casos" funcionan normal
+      if (e.target.closest(".specialty-body") && !e.target.closest(".specialty-toggle")) return;
+      const willOpen = !card.classList.contains("is-open");
+      specialtyCards.forEach((c) => c !== card && c.classList.contains("is-open") && setOpen(c, false));
+      setOpen(card, willOpen);
+    });
+  });
 })();
