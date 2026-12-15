@@ -681,4 +681,50 @@ window.PERFILADOR_READY = true;
       setOpen(card, willOpen);
     });
   });
+
+  // 14. Celular: menos texto de entrada. CLAVE se lee letra por letra y
+  //     "Te acompaña" abre cada beneficio al tocarlo. En PC todo se ve completo.
+  const claveTable = document.querySelector(".clave-table");
+  if (claveTable) {
+    const rows = [...claveTable.querySelectorAll(".clave-row")];
+    const detail = document.createElement("div");
+    detail.className = "clave-detail";
+    detail.setAttribute("aria-live", "polite");
+    claveTable.after(detail);
+    const hint = document.createElement("p");
+    hint.className = "clave-hint";
+    hint.textContent = "Toca cada letra";
+    detail.after(hint);
+    const pick = (row) => {
+      rows.forEach((r) => {
+        r.classList.toggle("is-active", r === row);
+        r.setAttribute("aria-pressed", String(r === row));
+      });
+      const name = row.querySelector("strong").textContent;
+      const what = row.querySelector("span").textContent;
+      detail.innerHTML = `<b>${row.querySelector("b").textContent}</b><div><strong>${name}</strong><span>${what}</span></div>`;
+    };
+    rows.forEach((row) => {
+      row.setAttribute("tabindex", "0");
+      row.addEventListener("click", () => pick(row));
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(row); }
+      });
+    });
+    pick(rows[0]);
+  }
+
+  document.querySelectorAll(".include-item").forEach((item) => {
+    item.setAttribute("tabindex", "0");
+    item.setAttribute("aria-expanded", "false");
+    const toggleItem = () => {
+      const open = !item.classList.contains("is-open");
+      item.classList.toggle("is-open", open);
+      item.setAttribute("aria-expanded", String(open));
+    };
+    item.addEventListener("click", toggleItem);
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleItem(); }
+    });
+  });
 })();

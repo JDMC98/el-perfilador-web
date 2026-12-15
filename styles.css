@@ -3812,3 +3812,104 @@ h3 {
   .specialty-card.is-collapsible .specialty-watermark { font-size: 4.2rem; }
   .specialty-toggle { margin-top: 0.75rem; }
 }
+
+/* ==========================================================================
+   CELULAR COMPACTO: CLAVE por letras, ruta en una línea, beneficios plegables
+   ========================================================================== */
+.clave-detail, .clave-hint { display: none; }
+.include-item::after { content: none; }
+
+@media (max-width: 600px) {
+  /* Protocolo CLAVE: 5 letras en fila; la elegida se explica debajo */
+  .clave-table {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-radius: 16px;
+  }
+  .clave-row,
+  .clave-row--head {
+    display: block;
+    border-top: 0;
+    border-left: 1px solid var(--gold-border);
+    border-bottom: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .clave-row:first-child { border-left: 0; }
+  .clave-row > div { display: none; }
+  .clave-row b,
+  .clave-row--head b {
+    border-right: 0;
+    background: none;
+    font-size: 1.9rem;
+    padding: 0.85rem 0;
+    color: var(--gold);
+  }
+  .clave-row.is-active { background: linear-gradient(180deg, rgba(201, 164, 92, 0.28), rgba(201, 164, 92, 0.08)); }
+  .clave-row.is-active b { color: var(--gold-bright); text-shadow: 0 0 16px rgba(201, 164, 92, 0.55); }
+  .clave-block.visible .clave-row::after,
+  .clave-block.visible .clave-row b,
+  .clave-block.visible .clave-row--head::before { animation: none; }
+  .clave-detail {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 620px;
+    margin: 0.75rem auto 0;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--gold-border);
+    border-radius: 14px;
+    background: var(--bg-card);
+    min-height: 64px;
+  }
+  .clave-detail b {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--gold-bright);
+    line-height: 1;
+    min-width: 1.6rem;
+    text-align: center;
+  }
+  .clave-detail strong { display: block; color: #fff; font-size: 1.05rem; }
+  .clave-detail span { color: var(--ivory-soft); font-size: 0.85rem; }
+  .clave-hint {
+    display: block;
+    margin: 0.45rem 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Ruta: tres puntos en una sola línea */
+  .route-block { margin: 2rem 0 0.5rem; }
+  .route-line { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+  .route-line::before { top: 26px; bottom: auto; left: 16.66%; right: 16.66%; width: auto; height: 2px; }
+  .route-node { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.15rem; padding: 0; }
+  .route-dot { width: 52px; height: 52px; font-size: 1rem; margin: 0 0 0.35rem; box-shadow: 0 0 0 4px rgba(10, 11, 16, 1); }
+  .route-node strong { font-size: 0.86rem; line-height: 1.25; }
+  .route-when { font-size: 0.68rem; }
+  .route-node p { display: none; }
+
+  /* Te acompaña: solo títulos; la explicación se abre al tocar */
+  .includes-block { margin-top: 2rem; }
+  .includes-row { gap: 0.6rem; }
+  .include-item { cursor: pointer; padding: 0.6rem 0.9rem 0.6rem 0.6rem; position: relative; }
+  .include-icon { flex-basis: 42px; width: 42px; height: 42px; }
+  .include-icon svg { width: 21px; height: 21px; }
+  .include-item > div { flex: 1; padding-right: 1.4rem; }
+  .include-item p { display: none; }
+  .include-item.is-open p { display: block; }
+  .include-item::after {
+    content: "+";
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold-bright);
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+  .include-item.is-open::after { transform: translateY(-50%) rotate(45deg); }
+}
