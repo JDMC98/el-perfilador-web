@@ -57,7 +57,7 @@ window.PERFILADOR_CONFIG = {
     shortLink: "https://wa.me/message/56CG2C2OK2JDC1",
     number: "573150052810",
     msgSchedule: "Hola Julián, vi la página de El Perfilador y tengo dudas antes de agendar mi sesión estratégica.",
-    msgBuyBook: "Hola Julián, quiero pedir un ejemplar autografiado del libro 'El Perfilador' ($89.000) y pagar por Nequi o Bre-B.",
+    msgBuyBook: "Hola Julián, quiero pedir un ejemplar firmado y dedicado del libro 'El Perfilador' ($125.000 con envío incluido).",
     msgCommunity: "Hola Julián, quiero información para ingresar a la comunidad privada de El Perfilador.",
     msgGeneral: "Hola equipo de El Perfilador, quiero resolver una duda."
   },
@@ -78,6 +78,10 @@ window.PERFILADOR_CONFIG = {
       buscalibre: "https://www.buscalibre.com.co/libro-el-perfilador/9786287911079/p/67268305",
       mercadoLibre: "https://listado.mercadolibre.com.co/el-perfilador-julian-mateus"
     },
+
+    // Pago en línea del libro firmado ($125.000, envío incluido): formulario de envío en Tally
+    // que al enviarse redirige al link de Mercado Pago. Vacío = el botón sigue yendo a WhatsApp.
+    bookCheckout: "https://tally.so/r/0VMV8Q",
 
     // Comunidad privada en Skool
     skoolCommunity: "",

@@ -42,7 +42,7 @@ window.PERFILADOR_READY = true;
     const href = link.href || "";
     const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
     if (link.id === "btnBuyDirect" || link.hasAttribute("data-buy-direct") || link.id === "whatsappFloat" && page === "libro") {
-      return { name: "pedir_libro_directo", detail: "whatsapp" };
+      return { name: "pedir_libro_directo", detail: /wa\.me|whatsapp\.com/i.test(href) ? "whatsapp" : "pago_en_linea" };
     }
     if (/wa\.me|whatsapp\.com/i.test(href)) return { name: "clic_whatsapp", detail: page };
     if (/calendar\.app\.google|calendar\.google\.com/i.test(href)) return { name: "agendar_sesion", detail: page };
@@ -444,11 +444,14 @@ window.PERFILADOR_READY = true;
   const btnWhatsappRescue = document.getElementById("btnWhatsappRescue");
   const whatsappFloat = document.getElementById("whatsappFloat");
 
+  // Si hay pago en línea configurado (formulario de envío -> Mercado Pago), el botón va allí; si no, a WhatsApp
+  const bookCheckout = String((cfg.links && cfg.links.bookCheckout) || "").trim();
+  const buyDirectUrl = /^https:\/\//.test(bookCheckout) ? bookCheckout : buildWhatsAppUrl(cfg.whatsapp.msgBuyBook);
   if (btnBuyDirect) {
-    btnBuyDirect.href = buildWhatsAppUrl(cfg.whatsapp.msgBuyBook);
+    btnBuyDirect.href = buyDirectUrl;
   }
   document.querySelectorAll("[data-buy-direct]").forEach((link) => {
-    link.href = buildWhatsAppUrl(cfg.whatsapp.msgBuyBook);
+    link.href = buyDirectUrl;
   });
 
   if (btnBuyEditorial && cfg.links.editorialCheckout) {
