@@ -49,7 +49,7 @@ window.PERFILADOR_CONFIG = {
       "19:00"
     ],
     disabledWeekdays: [0],
-    sessionDurationMinutes: 30
+    sessionDurationMinutes: 60
   },
 
   // WhatsApp Business oficial
