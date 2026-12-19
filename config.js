@@ -14,7 +14,7 @@ window.PERFILADOR_CONFIG = {
     authorFullName: "Julián Daniel Mateus Cifuentes",
     authorShortName: "Julián Mateus",
     // Eslogan oficial de marca:
-    slogan: "Lee a quien tienes enfrente con la certeza de un perfilador profesional.",
+    slogan: "Lee a quien tienes enfrente con el método de un perfilador profesional.",
     bookTitle: "El Perfilador",
     bookSubtitle: "Manual práctico para leer a las personas y contrarrestar la psicología oscura",
     publisher: "Grupo Planeta · Sello Bronce",
