@@ -27,6 +27,15 @@
   />
 
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Franja de la clase abierta del 13-ene-2027. Se oculta sola al terminar la clase; después se puede borrar. */
+    .clase-franja { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; max-width: 860px; margin: 0 auto 2.4rem; padding: 1.1rem 1.4rem; border: 1px solid var(--gold); border-radius: 14px; background: rgba(14, 16, 21, 0.9); text-align: left; }
+    .clase-franja[hidden] { display: none; }
+    .clase-franja strong { display: block; color: var(--gold-bright); font-size: 1.05rem; line-height: 1.35; }
+    .clase-franja p { margin: 0.3rem 0 0; color: var(--ivory-soft); font-size: 0.97rem; line-height: 1.5; }
+    .clase-franja .btn { flex-shrink: 0; }
+    @media (max-width: 640px) { .clase-franja { flex-direction: column; align-items: stretch; gap: 1rem; text-align: center; } }
+  </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://elperfilador.com/#web", "name": "El Perfilador", "url": "https://elperfilador.com/", "inLanguage": "es", "publisher": {"@id": "https://elperfilador.com/#julian"}}, {"@type": "Person", "@id": "https://elperfilador.com/#julian", "name": "Julián Daniel Mateus Cifuentes", "alternateName": "Julián Mateus", "url": "https://elperfilador.com/julian-mateus.html", "image": "https://elperfilador.com/assets/media/julian-retrato.webp", "jobTitle": "Perfilador conductual y autor", "sameAs": ["https://www.youtube.com/@ELPERFILADORJULIANMATEUS", "https://www.tiktok.com/@elperfiladorjulianmateus", "https://www.instagram.com/elperfilador_julianmateus/", "https://www.facebook.com/elperfiladorjulianmateus", "https://www.linkedin.com/in/julianmateuscifuentes/"]}]}</script>
 </head>
 <body>
@@ -61,6 +70,16 @@
       </div>
 
       <div class="container">
+        <!-- Clase abierta del 13-ene-2027 -->
+        <aside class="clase-franja" id="claseFranja" aria-label="Clase abierta y gratuita">
+          <div>
+            <strong>Clase abierta y gratuita · Miércoles 13 de enero, 7:00 p. m. (hora de Colombia)</strong>
+            <p>Por qué las «señales mágicas» te hacen leer mal a la gente, y el método que sí funciona.</p>
+          </div>
+          <a href="https://tally.so/r/Eq0db2?origen=web" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Inscribirme</a>
+        </aside>
+        <script>if (Date.now() > Date.parse("2027-01-13T20:00:00-05:00")) document.getElementById("claseFranja").hidden = true;</script>
+
         <div class="hero-centered reveal">
           <!-- Filtro directo del público objetivo -->
           <div class="eyebrow-badge">
