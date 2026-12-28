@@ -3014,6 +3014,7 @@ h3 {
   .bookstore-buttons,
   .bookstores-directory,
   .press-metrics-row,
+  .press-metrics-row.press-metrics-3,
   .social-grid {
     grid-template-columns: repeat(2, 1fr);
   }
